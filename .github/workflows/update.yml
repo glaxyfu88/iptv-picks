@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update:
@@ -22,10 +23,27 @@ jobs:
         run: |
           git config user.name "iptv-picks bot"
           git config user.email "actions@users.noreply.github.com"
-          git add playlist.m3u status.md
+          git add playlist.m3u status.md pending_classify.json
           if git diff --cached --quiet; then
             echo "No changes"
           else
             git commit -m "Update playlist $(date -u +%F)"
             git push
+          fi
+      - name: Trigger classification (new/changed streams, or quarterly)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NEED=0
+          if [ -s pending_classify.json ] && [ "$(cat pending_classify.json)" != "[]" ]; then
+            echo "pending_classify non-empty -> classify"
+            NEED=1
+          fi
+          M=$(date -u +%m); D=$(date -u +%d)
+          if { [ "$M" = "01" ] || [ "$M" = "04" ] || [ "$M" = "07" ] || [ "$M" = "10" ]; } && [ "$D" -le 7 ]; then
+            echo "quarterly classify"
+            NEED=1
+          fi
+          if [ "$NEED" = "1" ]; then
+            gh workflow run classify.yml || echo "dispatch failed (will retry next week)"
           fi
