@@ -1,0 +1,680 @@
+{
+ "channels": [
+  {
+   "code": "HK-01",
+   "country": "hk",
+   "group": "香港",
+   "name": "翡翠台 Jade",
+   "patterns": [
+    "^Jade\\b"
+   ]
+  },
+  {
+   "code": "HK-02",
+   "country": "hk",
+   "group": "香港",
+   "name": "ViuTV",
+   "patterns": [
+    "^ViuTV\\s*$",
+    "^ViuTV\\b(?!six)"
+   ]
+  },
+  {
+   "code": "HK-03",
+   "country": "hk",
+   "group": "香港",
+   "name": "HOY TV",
+   "patterns": [
+    "^HOY TV\\b",
+    "^HOY 77\\b"
+   ]
+  },
+  {
+   "code": "HK-04",
+   "country": "hk",
+   "group": "香港",
+   "name": "HOY 资讯台",
+   "patterns": [
+    "HOY Infotainment"
+   ]
+  },
+  {
+   "code": "HK-05",
+   "country": "hk",
+   "group": "香港",
+   "name": "HOY 财经台",
+   "patterns": [
+    "Hong Kong International Business Channel"
+   ]
+  },
+  {
+   "code": "HK-06",
+   "country": "hk",
+   "group": "香港",
+   "name": "RTHK TV 31",
+   "patterns": [
+    "^RTHK TV 31\\b"
+   ]
+  },
+  {
+   "code": "HK-07",
+   "country": "hk",
+   "group": "香港",
+   "name": "RTHK TV 32",
+   "patterns": [
+    "^RTHK TV 32\\b"
+   ]
+  },
+  {
+   "code": "HK-08",
+   "country": "hk",
+   "group": "香港",
+   "name": "RTHK TV 33",
+   "patterns": [
+    "^RTHK TV 33\\b"
+   ]
+  },
+  {
+   "code": "HK-09",
+   "country": "hk",
+   "group": "香港",
+   "name": "RTHK TV 34",
+   "patterns": [
+    "^RTHK TV 34\\b"
+   ]
+  },
+  {
+   "code": "HK-10",
+   "country": "hk",
+   "group": "香港",
+   "name": "RTHK TV 35",
+   "patterns": [
+    "^RTHK TV 35\\b"
+   ]
+  },
+  {
+   "code": "HK-11",
+   "country": "hk",
+   "group": "香港",
+   "name": "凤凰卫视中文台",
+   "patterns": [
+    "Phoenix Chinese Channel"
+   ]
+  },
+  {
+   "code": "HK-12",
+   "country": "hk",
+   "group": "香港",
+   "name": "凤凰卫视资讯台",
+   "patterns": [
+    "Phoenix InfoNews"
+   ]
+  },
+  {
+   "code": "HK-13",
+   "country": "hk",
+   "group": "香港",
+   "name": "天映频道",
+   "patterns": [
+    "Celestial Movies"
+   ]
+  },
+  {
+   "code": "HK-14",
+   "country": "hk",
+   "group": "香港",
+   "name": "美亚电影台",
+   "patterns": [
+    "Mei Ah Movie"
+   ]
+  },
+  {
+   "code": "HK-15",
+   "country": "hk",
+   "group": "香港",
+   "name": "Asian Drama",
+   "patterns": [
+    "^Asian Drama\\b"
+   ]
+  },
+  {
+   "code": "TW-01",
+   "country": "tw",
+   "group": "台湾",
+   "name": "台视",
+   "patterns": [
+    "^TTV \\(Taiwan\\)",
+    "^TTV\\s*$"
+   ]
+  },
+  {
+   "code": "TW-02",
+   "country": "tw",
+   "group": "台湾",
+   "name": "台视新闻",
+   "patterns": [
+    "^TTV News\\b"
+   ]
+  },
+  {
+   "code": "TW-03",
+   "country": "tw",
+   "group": "台湾",
+   "name": "华视",
+   "patterns": [
+    "^CTS\\s*$",
+    "^CTS \\(Taiwan\\)",
+    "^CTS\\b(?! News)"
+   ]
+  },
+  {
+   "code": "TW-04",
+   "country": "tw",
+   "group": "台湾",
+   "name": "华视新闻",
+   "patterns": [
+    "^CTS News\\b"
+   ]
+  },
+  {
+   "code": "TW-05",
+   "country": "tw",
+   "group": "台湾",
+   "name": "民视",
+   "patterns": [
+    "^FTV \\(Taiwan\\)",
+    "^FTV\\b(?! One| News)"
+   ]
+  },
+  {
+   "code": "TW-07",
+   "country": "tw",
+   "group": "台湾",
+   "name": "公视3台",
+   "patterns": [
+    "^PTS 3\\b",
+    "^PTS3\\b"
+   ]
+  },
+  {
+   "code": "TW-10",
+   "country": "tw",
+   "group": "台湾",
+   "name": "TVBS 新闻",
+   "patterns": [
+    "^TVBS News\\b",
+    "^TVBS-News\\b"
+   ]
+  },
+  {
+   "code": "TW-11",
+   "country": "tw",
+   "group": "台湾",
+   "name": "TVBS 亚洲台",
+   "patterns": [
+    "TVBS-Asia",
+    "TVBS Asia"
+   ]
+  },
+  {
+   "code": "TW-12",
+   "country": "tw",
+   "group": "台湾",
+   "name": "三立新闻",
+   "patterns": [
+    "^SET News\\b",
+    "^SETN\\b"
+   ]
+  },
+  {
+   "code": "TW-13",
+   "country": "tw",
+   "group": "台湾",
+   "name": "东森新闻",
+   "patterns": [
+    "^EBC News\\b(?! Financial)"
+   ]
+  },
+  {
+   "code": "TW-14",
+   "country": "tw",
+   "group": "台湾",
+   "name": "东森财经新闻",
+   "patterns": [
+    "EBC Financial"
+   ]
+  },
+  {
+   "code": "TW-15",
+   "country": "tw",
+   "group": "台湾",
+   "name": "东森洋片台",
+   "patterns": [
+    "EBC Foreign Movie",
+    "EBC Movie"
+   ]
+  },
+  {
+   "code": "TW-16",
+   "country": "tw",
+   "group": "台湾",
+   "name": "中天综合台",
+   "patterns": [
+    "CTi Variety",
+    "CTI Variety"
+   ]
+  },
+  {
+   "code": "TW-19",
+   "country": "tw",
+   "group": "台湾",
+   "name": "HBO 亚洲",
+   "patterns": [
+    "^HBO\\b"
+   ]
+  },
+  {
+   "code": "TW-20",
+   "country": "tw",
+   "group": "台湾",
+   "name": "Cinemax",
+   "patterns": [
+    "^Cinemax\\b"
+   ]
+  },
+  {
+   "code": "TW-21",
+   "country": "tw",
+   "group": "台湾",
+   "name": "AXN",
+   "patterns": [
+    "^AXN\\b"
+   ]
+  },
+  {
+   "code": "TW-22",
+   "country": "tw",
+   "group": "台湾",
+   "name": "Animax",
+   "patterns": [
+    "^Animax\\b"
+   ]
+  },
+  {
+   "code": "TW-23",
+   "country": "tw",
+   "group": "台湾",
+   "name": "Discovery 亚洲",
+   "patterns": [
+    "^Discovery\\b"
+   ]
+  },
+  {
+   "code": "US-01",
+   "country": "us",
+   "group": "美国",
+   "name": "ABC",
+   "patterns": [
+    "^ABC \\(United States\\)",
+    "ABC.*East",
+    "^ABC \\(",
+    "^ABC\\b"
+   ]
+  },
+  {
+   "code": "US-02",
+   "country": "us",
+   "group": "美国",
+   "name": "ABC News Live",
+   "patterns": [
+    "ABC News Live 1",
+    "^ABC News Live\\b"
+   ]
+  },
+  {
+   "code": "US-03",
+   "country": "us",
+   "group": "美国",
+   "name": "CBS",
+   "patterns": [
+    "^CBS \\(",
+    "^CBS\\b(?! News| Sports)"
+   ]
+  },
+  {
+   "code": "US-04",
+   "country": "us",
+   "group": "美国",
+   "name": "CBS News 24/7",
+   "patterns": [
+    "CBS News 24/7",
+    "^CBS News\\b"
+   ]
+  },
+  {
+   "code": "US-05",
+   "country": "us",
+   "group": "美国",
+   "name": "CBS Sports HQ",
+   "patterns": [
+    "CBS Sports HQ"
+   ]
+  },
+  {
+   "code": "US-07",
+   "country": "us",
+   "group": "美国",
+   "name": "NBC",
+   "patterns": [
+    "NBC.*East",
+    "^NBC \\(",
+    "^NBC\\b(?! News| Sports| Comedy)"
+   ]
+  },
+  {
+   "code": "US-08",
+   "country": "us",
+   "group": "美国",
+   "name": "NBC News NOW",
+   "patterns": [
+    "NBC News NOW",
+    "NBC News Now"
+   ]
+  },
+  {
+   "code": "US-09",
+   "country": "us",
+   "group": "美国",
+   "name": "NBC Sports NOW",
+   "patterns": [
+    "NBC Sports NOW",
+    "NBC Sports Now"
+   ]
+  },
+  {
+   "code": "US-11",
+   "country": "us",
+   "group": "美国",
+   "name": "Fox",
+   "patterns": [
+    "^Fox \\(United States\\)",
+    "Fox.*West",
+    "^FOX \\(",
+    "^Fox \\(",
+    "^FOX\\b(?! News| Business| Sports| Weather)",
+    "^Fox\\b(?! News| Business| Sports| Weather)"
+   ]
+  },
+  {
+   "code": "US-12",
+   "country": "us",
+   "group": "美国",
+   "name": "Fox News",
+   "patterns": [
+    "Fox News Channel",
+    "^Fox News\\b"
+   ]
+  },
+  {
+   "code": "US-13",
+   "country": "us",
+   "group": "美国",
+   "name": "Fox Business",
+   "patterns": [
+    "Fox Business"
+   ]
+  },
+  {
+   "code": "US-14",
+   "country": "us",
+   "group": "美国",
+   "name": "Fox Sports 1",
+   "patterns": [
+    "Fox Sports 1",
+    "\\bFS1\\b"
+   ]
+  },
+  {
+   "code": "US-15",
+   "country": "us",
+   "group": "美国",
+   "name": "Fox Sports 2",
+   "patterns": [
+    "Fox Sports 2",
+    "\\bFS2\\b"
+   ]
+  },
+  {
+   "code": "US-17",
+   "country": "us",
+   "group": "美国",
+   "name": "LiveNOW from FOX",
+   "patterns": [
+    "LiveNOW"
+   ]
+  },
+  {
+   "code": "US-22",
+   "country": "us",
+   "group": "美国",
+   "name": "CNN",
+   "patterns": [
+    "^CNN.*HD",
+    "^CNN\\b(?! Headlines| International)"
+   ]
+  },
+  {
+   "code": "US-24",
+   "country": "us",
+   "group": "美国",
+   "name": "Bloomberg TV",
+   "patterns": [
+    "^Bloomberg TV\\b(?! Australia)",
+    "^Bloomberg Television\\b"
+   ]
+  },
+  {
+   "code": "US-26",
+   "country": "us",
+   "group": "美国",
+   "name": "MS NOW（原 MSNBC）",
+   "patterns": [
+    "^MS NOW\\b",
+    "^MSNBC\\b"
+   ]
+  },
+  {
+   "code": "US-27",
+   "country": "us",
+   "group": "美国",
+   "name": "ESPN",
+   "patterns": [
+    "^ESPN(?! ?2\\b).*HD",
+    "^ESPN \\(United States\\)",
+    "^ESPN\\b(?! 2|2\\b| Deportes)"
+   ]
+  },
+  {
+   "code": "US-28",
+   "country": "us",
+   "group": "美国",
+   "name": "ESPN2",
+   "patterns": [
+    "ESPN ?2\\b"
+   ]
+  },
+  {
+   "code": "US-29",
+   "country": "us",
+   "group": "美国",
+   "name": "NBA TV",
+   "patterns": [
+    "^NBA TV\\b"
+   ]
+  },
+  {
+   "code": "US-30",
+   "country": "us",
+   "group": "美国",
+   "name": "MTV",
+   "patterns": [
+    "^MTV \\(United States\\)",
+    "^MTV\\b"
+   ]
+  },
+  {
+   "code": "US-31",
+   "country": "us",
+   "group": "美国",
+   "name": "National Geographic",
+   "patterns": [
+    "^National Geographic\\b(?! Wild| Mundo)"
+   ]
+  },
+  {
+   "code": "US-32",
+   "country": "us",
+   "group": "美国",
+   "name": "Discovery Channel",
+   "patterns": [
+    "^Discovery Channel\\b"
+   ]
+  },
+  {
+   "code": "US-33",
+   "country": "us",
+   "group": "美国",
+   "name": "A&E",
+   "patterns": [
+    "^A&E\\b"
+   ]
+  },
+  {
+   "code": "US-34",
+   "country": "us",
+   "group": "美国",
+   "name": "Lifetime",
+   "patterns": [
+    "^Lifetime\\b(?! Movie)"
+   ]
+  },
+  {
+   "code": "US-35",
+   "country": "us",
+   "group": "美国",
+   "name": "Hallmark Movies & More",
+   "patterns": [
+    "Hallmark Movies & More",
+    "Hallmark Movies"
+   ]
+  },
+  {
+   "code": "AU-01",
+   "country": "au",
+   "group": "澳洲",
+   "name": "ABC TV 主频道",
+   "patterns": [
+    "^ABC TV\\b",
+    "^ABC \\(Australia\\)",
+    "^ABC\\b(?! News| Kids| TV Plus| Entertains| Me)"
+   ]
+  },
+  {
+   "code": "AU-02",
+   "country": "au",
+   "group": "澳洲",
+   "name": "ABC News",
+   "patterns": [
+    "^ABC News\\b"
+   ]
+  },
+  {
+   "code": "AU-03",
+   "country": "au",
+   "group": "澳洲",
+   "name": "ABC TV Plus",
+   "patterns": [
+    "ABC TV Plus",
+    "ABC Plus"
+   ]
+  },
+  {
+   "code": "AU-06",
+   "country": "au",
+   "group": "澳洲",
+   "name": "Channel 9 主频道",
+   "patterns": [
+    "^Channel 9\\b",
+    "^9HD\\b",
+    "^Nine\\b"
+   ]
+  },
+  {
+   "code": "AU-07",
+   "country": "au",
+   "group": "澳洲",
+   "name": "9Gem",
+   "patterns": [
+    "^9Gem\\b"
+   ]
+  },
+  {
+   "code": "AU-09",
+   "country": "au",
+   "group": "澳洲",
+   "name": "9Life",
+   "patterns": [
+    "^9Life\\b"
+   ]
+  },
+  {
+   "code": "AU-10",
+   "country": "au",
+   "group": "澳洲",
+   "name": "10 Bold",
+   "patterns": [
+    "^10 Bold\\b",
+    "^10 BOLD\\b"
+   ]
+  },
+  {
+   "code": "AU-12",
+   "country": "au",
+   "group": "澳洲",
+   "name": "Sky News（News24）",
+   "patterns": [
+    "^News24\\b",
+    "^Sky News\\b(?! Extra)"
+   ]
+  },
+  {
+   "code": "AU-14",
+   "country": "au",
+   "group": "澳洲",
+   "name": "Fox Sports News",
+   "patterns": [
+    "Fox Sports News"
+   ]
+  },
+  {
+   "code": "AU-18",
+   "country": "au",
+   "group": "澳洲",
+   "name": "Bloomberg TV Australia",
+   "patterns": [
+    "Bloomberg TV Australia",
+    "Bloomberg.*Australia"
+   ]
+  },
+  {
+   "code": "AU-23",
+   "country": "au",
+   "group": "澳洲",
+   "name": "MovieSphere AU",
+   "patterns": [
+    "MovieSphere"
+   ]
+  }
+ ],
+ "note": "符先生 2026-12-02 定版的 70 个频道。patterns 是对 iptv-org 国家列表里频道显示名的正则（不分大小写），按顺序试，靠前的优先（如全国 East 流、HD 流）。"
+}
