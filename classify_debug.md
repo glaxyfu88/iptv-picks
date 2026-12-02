@@ -1,6 +1,6 @@
 # 分类调试报告
 
-- 时间：2026-12-02 07:44 UTC
+- 时间：2026-12-02 08:13 UTC
 - sing-box 存活：True
 - HK：候选 12 个，端口 [12101, 12102, 12103, 12104, 12105, 12106, 12107, 12108, 12109, 12110, 12111, 12112]
 - TW：候选 12 个，端口 [12201, 12202, 12203, 12204, 12205, 12206, 12207, 12208, 12209, 12210, 12211, 12212]
@@ -39,17 +39,19 @@
 ## sing-box 日志尾部
 
 ```
-n[AU-4]: unexpected HTTP response status: 403
-[31mERROR[0m[0127] [[38;5;134m3504717942[0m 5.0s] connection: open connection to www.cloudflare.com:443 using outbound/vless[AU-5]: dial tcp 13.211.155.89:443: i/o timeout
-[31mERROR[0m[0132] [[38;5;193m2268873393[0m 5.0s] connection: open connection to ipinfo.io:443 using outbound/vless[AU-5]: dial tcp 13.211.155.89:443: i/o timeout
-[31mERROR[0m[0133] [[38;5;75m140652347[0m 644ms] connection: open connection to www.cloudflare.com:443 using outbound/vless[AU-6]: reality verification failed
-[31mERROR[0m[0133] [[38;5;77m422655037[0m 597ms] connection: open connection to ipinfo.io:443 using outbound/vless[AU-6]: reality verification failed
-[31mERROR[0m[0133] [[38;5;224m1269850375[0m 295ms] connection: open connection to www.cloudflare.com:443 using outbound/trojan[AU-7]: dial tcp 87.121.33.93:443: connect: connection refused
-[31mERROR[0m[0134] [[38;5;207m2391103423[0m 150ms] connection: open connection to ipinfo.io:443 using outbound/trojan[AU-7]: dial tcp 87.121.33.93:443: connect: connection refused
-[31mERROR[0m[0139] [[38;5;103m2219607[0m 5.4s] connection: open connection to www.cloudflare.com:443 using outbound/trojan[AU-8]: dial tcp 87.121.33.158:443: i/o timeout
-[31mERROR[0m[0144] [[38;5;226m2931007698[0m 5.0s] connection: open connection to ipinfo.io:443 using outbound/trojan[AU-8]: dial tcp 87.121.33.158:443: i/o timeout
-[31mERROR[0m[0144] [[38;5;115m2450747747[0m 147ms] connection: open connection to www.cloudflare.com:443 using outbound/shadowsocks[AU-9]: dial tcp 82.117.225.66:20003: connect: connection refused
-[31mERROR[0m[0144] [[38;5;223m2737112271[0m 148ms] connection: open connection to ipinfo.io:443 using outbound/shadowsocks[AU-9]: dial tcp 82.117.225.66:20003: connect: connection refused
-[31mERROR[0m[0257] [[38;5;193m1502704637[0m 15.16s] connection: open connection to 9now-livestreams-fhd-t.akamaized.net:443 using outbound/vmess[HK-8]: context deadline exceeded
+25.227.210.55:1004: i/o timeout
+[31mERROR[0m[1304] [[38;5;74m2721566266[0m 10.18s] connection: connection download closed: remote error: dial tcp4 125.227.210.55:1004: i/o timeout
+[31mERROR[0m[1394] [[38;5;43m2260172315[0m 10.59s] connection: connection download closed: remote error: dial tcp4 45.140.223.193:80: i/o timeout
+[31mERROR[0m[1404] [[38;5;104m1106181976[0m 10.35s] connection: connection download closed: remote error: dial tcp4 45.140.223.193:80: i/o timeout
+[31mERROR[0m[1486] [[38;5;143m1714692735[0m 10.41s] connection: connection download closed: remote error: dial tcp4 43.250.83.235:443: i/o timeout
+[31mERROR[0m[1496] [[38;5;192m1253512487[0m 10.22s] connection: connection download closed: remote error: dial tcp4 43.250.83.235:443: i/o timeout
+[31mERROR[0m[1527] [[38;5;229m2466779138[0m 15.19s] connection: open connection to 85.237.89.160:9590 using outbound/vmess[HK-8]: context deadline exceeded
+[31mERROR[0m[1637] [[38;5;116m4151732580[0m 10.29s] connection: connection download closed: remote error: dial tcp4 43.250.83.235:443: i/o timeout
+[31mERROR[0m[1647] [[38;5;99m3409053267[0m 10.20s] connection: connection download closed: remote error: dial tcp4 43.250.83.235:443: i/o timeout
+[31mERROR[0m[1685] [[38;5;116m487018596[0m 15.20s] connection: open connection to abc-iview-mediapackagestreams-1.akamaized.net:443 using outbound/vmess[HK-8]: context deadline exceeded
+[31mERROR[0m[1712] [[38;5;213m3595955653[0m 798ms] connection: connection upload closed: stream 288 canceled by remote with error code 0
+[31mERROR[0m[1713] [[38;5;33m552871697[0m 574ms] connection: connection upload closed: stream 140 canceled by remote with error code 0
+[31mERROR[0m[1716] [[38;5;188m1577569323[0m 648ms] connection: connection upload closed: stream 292 canceled by remote with error code 0
+[31mERROR[0m[1716] [[38;5;114m2638056034[0m 394ms] connection: connection upload closed: stream 144 canceled by remote with error code 0
 
 ```
