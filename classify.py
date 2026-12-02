@@ -53,9 +53,15 @@ UA = "VLC/3.0.20 LibVLC/3.0.20"
 
 # ---------- 节点订阅解析 ----------
 def fetch_text(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", errors="replace")
+    last = None
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", errors="replace")
+        except Exception as e:
+            last = e
+    raise last
 
 
 def maybe_b64_decode(text):
@@ -186,11 +192,32 @@ def build_singbox_config(region_nodes):
                              "listen": "127.0.0.1", "listen_port": port})
             rules.append({"inbound": [f"in-{tag}"], "outbound": tag})
             ports[region].append(port)
+    outbounds.append({"type": "direct", "tag": "direct"})
     cfg = {"log": {"level": "error"},
            "inbounds": inbounds, "outbounds": outbounds,
-           "route": {"rules": rules, "final": "block"}}
-    # block outbound is built-in in sing-box >=1.11? add explicit direct for safety of dns-less use
+           "route": {"rules": rules, "final": "direct"}}
     return cfg, ports
+
+
+def filter_valid_outbounds(sing_box, region_nodes):
+    """逐个用 sing-box check 验单节点配置，剔除会让整个进程起不来的坏节点。"""
+    kept = {}
+    for region, nodes in region_nodes.items():
+        good = []
+        for n in nodes:
+            mini = {"log": {"level": "error"}, "outbounds": [n]}
+            tmp = Path("sb_check_tmp.json")
+            tmp.write_text(json.dumps(mini), encoding="utf-8")
+            try:
+                r = subprocess.run([sing_box, "check", "-c", str(tmp)],
+                                   capture_output=True, text=True, timeout=20)
+                if r.returncode == 0:
+                    good.append(n)
+            except Exception:
+                pass
+        kept[region] = good
+        print(f"{region}: valid outbounds {len(good)}/{len(nodes)}")
+    return kept
 
 
 def curl_probe(url, socks_port=None, timeout=12):
@@ -214,15 +241,18 @@ def curl_probe(url, socks_port=None, timeout=12):
 
 
 def curl_trace_loc(socks_port, timeout=8):
-    cmd = ["curl", "-s", "--max-time", str(timeout),
-           "--socks5-hostname", f"127.0.0.1:{socks_port}",
-           "https://www.cloudflare.com/cdn-cgi/trace"]
-    try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 3)
-        m = re.search(r"^loc=([A-Z]{2})", r.stdout, re.M)
-        return m.group(1) if m else None
-    except Exception:
-        return None
+    for url, pat in (("https://www.cloudflare.com/cdn-cgi/trace", r"^loc=([A-Z]{2})"),
+                     ("https://ipinfo.io/country", r"^([A-Z]{2})\s*$")):
+        cmd = ["curl", "-s", "--max-time", str(timeout),
+               "--socks5-hostname", f"127.0.0.1:{socks_port}", url]
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 3)
+            m = re.search(pat, r.stdout, re.M)
+            if m:
+                return m.group(1)
+        except Exception:
+            pass
+    return None
 
 
 # ---------- 分类判定（纯函数，可单测） ----------
@@ -309,13 +339,20 @@ def main():
                 seen.add(k); uniq.append(n)
         region_nodes[region] = uniq[:MAX_CANDIDATES]
         print(f"{region}: {len(region_nodes[region])} candidate nodes")
+    region_nodes = filter_valid_outbounds(args.sing_box, region_nodes)
     cfg, ports = build_singbox_config(region_nodes)
     cfg_path = workdir / "singbox_classify.json"
     cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    sb_log = open(workdir / "singbox.log", "w")
     try:
         sb_proc = subprocess.Popen([args.sing_box, "run", "-c", str(cfg_path)],
-                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                   stdout=sb_log, stderr=sb_log)
         time.sleep(3)
+        if sb_proc.poll() is not None:
+            sb_log.flush()
+            tail = (workdir / "singbox.log").read_text(errors="replace")[-1500:]
+            print(f"sing-box exited early rc={sb_proc.returncode}:\n{tail}")
+            sb_proc = None
     except Exception as e:
         print(f"sing-box start failed: {e}")
 
