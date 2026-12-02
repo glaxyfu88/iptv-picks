@@ -637,11 +637,11 @@
  },
  "US-30": {
   "category": "美区",
-  "url": "http://23.237.104.106:8080/USA_MTV/index.m3u8",
+  "url": "https://jmp2.uk/plu-5cf96d351652631e36d4331f.m3u8",
   "evidence": {
    "US": "ok",
-   "HK": null,
-   "TW": null,
+   "HK": "fail",
+   "TW": "ok",
    "AU": null
   },
   "checked": "2026-12-02",
@@ -745,11 +745,11 @@
  },
  "AU-06": {
   "category": "美区",
-  "url": "https://9now-livestreams-fhd-t.akamaized.net/u/prod/simulcast/syd/ch9/hls/r1/index.m3u8",
+  "url": "https://9now-livestreams-fhd-t.akamaized.net/u/prod/simulcast/bne/ch9/hls/r1/index.m3u8",
   "evidence": {
    "US": "ok",
-   "HK": null,
-   "TW": null,
+   "HK": "fail",
+   "TW": "ok",
    "AU": null
   },
   "checked": "2026-12-02",
@@ -793,11 +793,11 @@
  },
  "AU-12": {
   "category": "美区",
-  "url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105299/skynews/live.m3u8",
+  "url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105306/skynewsextra/live_540p.m3u8",
   "evidence": {
    "US": "ok",
-   "HK": null,
-   "TW": null,
+   "HK": "fail",
+   "TW": "ok",
    "AU": null
   },
   "checked": "2026-12-02",
