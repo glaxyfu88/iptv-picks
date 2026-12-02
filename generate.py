@@ -8,6 +8,11 @@
 - 探活只把 404/410 当死亡；403/超时多半是地区限制或临时故障，保留原流。
 - 找不到或确认死亡的台不进 playlist，写进 status.md 的「待恢复」区，
   下一轮自动重试，活过来自动回归。
+- 分组：若 classify_state.json 里有该台的地区分类（由 classify.py 四地
+  探测得出），playlist 的 group-title 用分类组（不分地区/美区/香港节点/
+  台湾节点/澳洲节点）；未分类的台用来源地组（香港/台湾/美国/澳洲）。
+- 换源补测：台的入选 URL 与分类存档里的 URL 不一致（或从未分类）时，
+  把编号写进 pending_classify.json，供分类工作流补测。
 来源均为公开免费频道（FTA），本脚本只做筛选整理，不托管任何流。
 """
 import argparse
@@ -26,6 +31,7 @@ SOURCES = {
     "au": "https://iptv-org.github.io/iptv/countries/au.m3u",
 }
 UA = {"User-Agent": "Mozilla/5.0 (iptv-picks generator)"}
+CATEGORIES = ["不分地区", "美区", "香港节点", "台湾节点", "澳洲节点"]
 
 
 def fetch_text(url, timeout=60):
@@ -101,11 +107,21 @@ def main():
                     help="Read hk.m3u/tw.m3u/us.m3u/au.m3u from this local dir instead of fetching (testing).")
     ap.add_argument("--probe", action="store_true", help="Probe picked streams and swap/drop dead ones.")
     ap.add_argument("--out-dir", default=".")
+    ap.add_argument("--dump-streams", default=None,
+                    help="Also write the picked streams (code/name/country/url) to this JSON file.")
     args = ap.parse_args()
 
     root = Path(__file__).resolve().parent
     cfg = json.loads((root / "channels.json").read_text(encoding="utf-8"))
     channels = cfg["channels"]
+
+    state_path = root / "classify_state.json"
+    classify_state = {}
+    if state_path.exists():
+        try:
+            classify_state = json.loads(state_path.read_text(encoding="utf-8"))
+        except Exception:
+            classify_state = {}
 
     pools = {}
     for cc, url in SOURCES.items():
@@ -137,18 +153,52 @@ def main():
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     out = Path(args.out_dir)
+
+    def group_of(ch, url):
+        st = classify_state.get(ch["code"])
+        if st and st.get("category") in CATEGORIES:
+            return st["category"]
+        return ch["group"]
+
     lines = ["#EXTM3U"]
     for ch, e, state, backups in picked:
         tvg = f' tvg-id="{e["tvg_id"]}"' if e["tvg_id"] else ""
-        lines.append(f'#EXTINF:-1{tvg} group-title="{ch["group"]}",{ch["group"]}·{ch["name"]}')
+        lines.append(f'#EXTINF:-1{tvg} group-title="{group_of(ch, e["url"])}",{ch["group"]}·{ch["name"]}')
         lines.append(e["url"])
     (out / "playlist.m3u").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    if args.dump_streams:
+        dump = [{"code": ch["code"], "name": ch["name"], "country": ch["country"],
+                 "group": ch["group"], "url": e["url"]} for ch, e, s, b in picked]
+        Path(args.dump_streams).write_text(json.dumps(dump, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # 换源补测清单：未分类、或入选 URL 与存档 URL 不一致的台
+    need_classify = []
+    for ch, e, state, backups in picked:
+        st = classify_state.get(ch["code"])
+        if not st or st.get("url") != e["url"]:
+            need_classify.append(ch["code"])
+    (out / "pending_classify.json").write_text(
+        json.dumps(need_classify, ensure_ascii=False), encoding="utf-8")
+
     md = [f"# 生成状态", "", f"- 生成时间：{now}", f"- 进列表：**{len(picked)}** 个；待恢复：**{len(pending)}** 个", "",
-          "## 已收录", "", "| 编号 | 频道 | 状态 | 备源数 |", "|---|---|---|---|"]
+          "## 已收录", "", "| 编号 | 频道 | 状态 | 分类 | 备源数 |", "|---|---|---|---|---|"]
     for ch, e, state, backups in picked:
         st = "正常" if state == "ok" else "已自动换备源"
-        md.append(f'| {ch["code"]} | {ch["name"]} | {st} | {backups} |')
+        md.append(f'| {ch["code"]} | {ch["name"]} | {st} | {group_of(ch, e["url"])} | {backups} |')
+    if classify_state:
+        md += ["", "## 地区分类对照（四地探测：美/港/台/澳，✓可播 ✗明确拒绝 ·无结论）", "",
+               "| 编号 | 频道 | 分类 | 美 | 港 | 台 | 澳 | 探测日期 |", "|---|---|---|---|---|---|---|---|"]
+        marks = {"ok": "✓", "deny": "✗", "fail": "·", "skip": "—", None: "—"}
+        for ch, e, state, backups in picked:
+            st = classify_state.get(ch["code"])
+            if not st:
+                md.append(f'| {ch["code"]} | {ch["name"]} | 未分类 | — | — | — | — | — |')
+                continue
+            ev = st.get("evidence", {})
+            md.append(f'| {ch["code"]} | {ch["name"]} | {st.get("category", "未分类")} | '
+                      f'{marks.get(ev.get("US"))} | {marks.get(ev.get("HK"))} | {marks.get(ev.get("TW"))} | '
+                      f'{marks.get(ev.get("AU"))} | {st.get("checked", "—")} |')
     md += ["", "## 待恢复（本轮没进列表，下轮自动重试）", ""]
     if pending:
         md += ["| 编号 | 频道 | 原因 | 备源数 |", "|---|---|---|---|"]
@@ -157,7 +207,7 @@ def main():
     else:
         md.append("（无）")
     (out / "status.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"picked={len(picked)} pending={len(pending)}")
+    print(f"picked={len(picked)} pending={len(pending)} need_classify={len(need_classify)}")
     return 0
 
 
