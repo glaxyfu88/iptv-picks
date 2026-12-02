@@ -35,9 +35,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           NEED=0
+          CODES=""
           if [ -s pending_classify.json ] && [ "$(cat pending_classify.json)" != "[]" ]; then
             echo "pending_classify non-empty -> classify"
             NEED=1
+            CODES=$(python3 -c "import json; print(','.join(json.load(open('pending_classify.json'))))")
           fi
           M=$(date -u +%m); D=$(date -u +%d)
           if { [ "$M" = "01" ] || [ "$M" = "04" ] || [ "$M" = "07" ] || [ "$M" = "10" ]; } && [ "$D" -le 7 ]; then
@@ -45,5 +47,9 @@ jobs:
             NEED=1
           fi
           if [ "$NEED" = "1" ]; then
-            gh workflow run classify.yml || echo "dispatch failed (will retry next week)"
+            if [ -n "$CODES" ]; then
+              gh workflow run classify.yml -f codes="$CODES" || echo "dispatch failed (will retry next week)"
+            else
+              gh workflow run classify.yml || echo "dispatch failed (will retry next week)"
+            fi
           fi
