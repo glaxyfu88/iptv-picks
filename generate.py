@@ -101,6 +101,29 @@ def probe_status(url, timeout=8):
         return "keep"  # timeout/network: do not kill on a single probe
 
 
+def probe_speed(url, max_bytes=512 * 1024, timeout=6):
+    """采样下载速度（KB/s）：拉最多 512KB 计时。拉不动/出错返回 0。
+    这是从 GitHub 美国机房测的相对速度，只用来在同台的多个候选源之间
+    排序（大 CDN vs 小水管中转），不代表用户家里的实际速度。"""
+    import time as _time
+    try:
+        req = urllib.request.Request(url, headers=UA, method="GET")
+        start = _time.time()
+        got = 0
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            while got < max_bytes:
+                chunk = r.read(min(65536, max_bytes - got))
+                if not chunk:
+                    break
+                got += len(chunk)
+        dt = _time.time() - start
+        if got < 16384 or dt <= 0:
+            return 0.0
+        return got / 1024.0 / dt
+    except Exception:
+        return 0.0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source-dir", default=None,
@@ -137,19 +160,24 @@ def main():
         if not cands:
             pending.append((ch, "源里没找到", 0))
             continue
-        chosen, state = cands[0], "ok"
+        chosen, state, chosen_speed = cands[0], "ok", 0.0
         if args.probe:
-            state = "dead"
+            alive = []
             for cand in cands:
                 if probe_status(cand["url"]) != "dead":
-                    chosen = cand
-                    state = "ok" if cand is cands[0] else "swapped"
-                    break
-        if state == "dead":
-            pending.append((ch, "主流和备源都确认失效（404/410）", len(cands) - 1))
-            continue
+                    alive.append(cand)
+            if not alive:
+                pending.append((ch, "主流和备源都确认失效（404/410）", len(cands) - 1))
+                continue
+            best, best_speed = alive[0], 0.0
+            for cand in alive[:4]:
+                sp = probe_speed(cand["url"])
+                if sp > best_speed:
+                    best, best_speed = cand, sp
+            chosen, chosen_speed = best, best_speed
+            state = "ok" if chosen is cands[0] else "swapped"
         chosen["used"] = True
-        picked.append((ch, chosen, state, len(cands) - 1))
+        picked.append((ch, chosen, state, len(cands) - 1, chosen_speed))
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     out = Path(args.out_dir)
@@ -161,7 +189,7 @@ def main():
         return ch["group"]
 
     lines = ["#EXTM3U"]
-    for ch, e, state, backups in picked:
+    for ch, e, state, backups, spd in picked:
         tvg = f' tvg-id="{e["tvg_id"]}"' if e["tvg_id"] else ""
         lines.append(f'#EXTINF:-1{tvg} group-title="{group_of(ch, e["url"])}",{ch["group"]}·{ch["name"]}')
         lines.append(e["url"])
@@ -169,12 +197,12 @@ def main():
 
     if args.dump_streams:
         dump = [{"code": ch["code"], "name": ch["name"], "country": ch["country"],
-                 "group": ch["group"], "url": e["url"]} for ch, e, s, b in picked]
+                 "group": ch["group"], "url": e["url"]} for ch, e, s, b, sp in picked]
         Path(args.dump_streams).write_text(json.dumps(dump, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # 换源补测清单：未分类、或入选 URL 与存档 URL 不一致的台
     need_classify = []
-    for ch, e, state, backups in picked:
+    for ch, e, state, backups, spd in picked:
         st = classify_state.get(ch["code"])
         if not st or st.get("url") != e["url"]:
             need_classify.append(ch["code"])
@@ -183,14 +211,14 @@ def main():
 
     md = [f"# 生成状态", "", f"- 生成时间：{now}", f"- 进列表：**{len(picked)}** 个；待恢复：**{len(pending)}** 个", "",
           "## 已收录", "", "| 编号 | 频道 | 状态 | 分类 | 备源数 |", "|---|---|---|---|---|"]
-    for ch, e, state, backups in picked:
+    for ch, e, state, backups, spd in picked:
         st = "正常" if state == "ok" else "已自动换备源"
         md.append(f'| {ch["code"]} | {ch["name"]} | {st} | {group_of(ch, e["url"])} | {backups} |')
     if classify_state:
         md += ["", "## 地区分类对照（四地探测：美/港/台/澳，✓可播 ✗明确拒绝 ·无结论）", "",
                "| 编号 | 频道 | 分类 | 美 | 港 | 台 | 澳 | 探测日期 |", "|---|---|---|---|---|---|---|---|"]
         marks = {"ok": "✓", "deny": "✗", "fail": "·", "skip": "—", None: "—"}
-        for ch, e, state, backups in picked:
+        for ch, e, state, backups, spd in picked:
             st = classify_state.get(ch["code"])
             if not st:
                 md.append(f'| {ch["code"]} | {ch["name"]} | 未分类 | — | — | — | — | — |')

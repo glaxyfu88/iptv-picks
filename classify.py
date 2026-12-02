@@ -400,12 +400,16 @@ def main():
     if args.codes:
         wanted = set(args.codes.split(","))
     elif (workdir / "pending_classify.json").exists():
-        wanted = set(json.loads((workdir / "pending_classify.json").read_text(encoding="utf-8")))
+        pend = json.loads((workdir / "pending_classify.json").read_text(encoding="utf-8"))
+        wanted = set(pend) if pend else None  # 空清单 = 无待补测 → 全量（手动/季度复检）
     else:
         wanted = None
     targets = [s for s in streams if wanted is None or s["code"] in wanted]
     print(f"targets={len(targets)}")
     if not targets:
+        (root / "classify_debug.md").write_text(
+            f"# 分类调试报告\n\n- 时间：{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n- 无目标频道，未探测。\n",
+            encoding="utf-8")
         print("nothing to classify")
         return 0
 

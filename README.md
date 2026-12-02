@@ -29,3 +29,5 @@ https://raw.githubusercontent.com/glaxyfu88/iptv-picks/main/playlist.m3u
 能播”给每个台分类，playlist 的分组名就是分类。节奏：新台/换源自动补测，
 全量复检每季一次（1/4/7/10 月第一个周一），分类结果存 `classify_state.json`，
 证据不足不换组。status.md 里有四地对照表。
+
+选源时在活源里做速度采样，优先大 CDN 的快源，小水管中转只作兜底（速度为机房相对值，status.md 有记录）。
