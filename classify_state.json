@@ -1,0 +1,842 @@
+{
+ "HK-01": {
+  "category": "香港节点",
+  "url": "http://103.172.187.30:12000/stream/mytv/null-1/master.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-02": {
+  "category": "美区",
+  "url": "http://php.jdshipin.com/TVOD/iptv.php?id=viutv",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "HK-03": {
+  "category": "香港节点",
+  "url": "https://hoytv-live-stream.hoy.tv/ch77/index.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-04": {
+  "category": "香港节点",
+  "url": "https://hoytv-live-stream.hoy.tv/ch78/index.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-05": {
+  "category": "香港节点",
+  "url": "https://hoytv-live-stream.hoy.tv/ch76/index-fhd.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-06": {
+  "category": "香港节点",
+  "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-07": {
+  "category": "香港节点",
+  "url": "https://rthktv32-live.akamaized.net/hls/live/2036819/RTHKTV32/master.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-08": {
+  "category": "香港节点",
+  "url": "https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/master.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-09": {
+  "category": "香港节点",
+  "url": "https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/master.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-10": {
+  "category": "香港节点",
+  "url": "https://rthktv35-live.akamaized.net/hls/live/2101643/RTHKTV35/master.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-11": {
+  "category": "香港节点",
+  "url": "http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-12": {
+  "category": "香港节点",
+  "url": "http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-13": {
+  "category": "香港节点",
+  "url": "http://103.58.160.157:8278/720-CELESTIALMOVIES/playlist.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-14": {
+  "category": "香港节点",
+  "url": "http://103.172.187.30:12000/stream/mytv/null-2/master.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "HK-15": {
+  "category": "香港节点",
+  "url": "http://103.172.187.30:12000/stream/mytv/null-11/master.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-01": {
+  "category": "台湾节点",
+  "url": "http://162.19.247.76:22222/live/taishi/index.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-02": {
+  "category": "美区",
+  "url": "https://live.wcetv.com/hls/master-ttvnews.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "TW-03": {
+  "category": "台湾节点",
+  "url": "rtmp://59.124.75.138:1935/sat/tv111",
+  "evidence": {
+   "US": "skip",
+   "HK": null,
+   "TW": "skip",
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-04": {
+  "category": "台湾节点",
+  "url": "http://seb.sason.top/sc/hsxw_fhd.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-05": {
+  "category": "台湾节点",
+  "url": "http://seb.sason.top/ptv/ftv.php?id=ms",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-07": {
+  "category": "台湾节点",
+  "url": "http://111.59.139.85:11888/tsfile/live/1222_1.m3u8?key=txiptv",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-10": {
+  "category": "台湾节点",
+  "url": "http://seb.sason.top/sc/tvbsxw_fhd.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-11": {
+  "category": "美区",
+  "url": "http://38.64.72.148/hls/modn/list/4005/playlist.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "TW-12": {
+  "category": "台湾节点",
+  "url": "http://seb.sason.top/sc/sllive_fhd.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-13": {
+  "category": "台湾节点",
+  "url": "http://seb.sason.top/sc/dsxw_fhd.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-14": {
+  "category": "台湾节点",
+  "url": "http://seb.sason.top/sc/dscjxw_fhd.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-15": {
+  "category": "台湾节点",
+  "url": "http://111.59.139.85:11888/tsfile/live/1217_1.m3u8?key=txiptv",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-16": {
+  "category": "台湾节点",
+  "url": "http://23.237.10.66:16372",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-19": {
+  "category": "台湾节点",
+  "url": "http://125.227.210.55:1003/VideoInput/play.ts",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-20": {
+  "category": "台湾节点",
+  "url": "http://125.227.210.55:1001/VideoInput/play.ts",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-21": {
+  "category": "台湾节点",
+  "url": "http://125.227.210.55:4050/VideoInput/play.ts",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-22": {
+  "category": "台湾节点",
+  "url": "http://125.227.210.55:3056/VideoInput/play.ts",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "TW-23": {
+  "category": "台湾节点",
+  "url": "http://125.227.210.55:1004/VideoInput/play.ts",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "US-01": {
+  "category": "美区",
+  "url": "https://cache0.wonvt.st/live/01qdodh1lghijw0ls22qa/master.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "US-02": {
+  "category": "美区",
+  "url": "https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-03": {
+  "category": "美区",
+  "url": "https://amg01438-amg01438c32-vizio-us-10898.playouts.now.amagi.tv/playlist.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-04": {
+  "category": "美区",
+  "url": "https://jmp2.uk/plu-6350fdd266e9ea0007bedec5.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-05": {
+  "category": "美区",
+  "url": "https://jmp2.uk/plu-5e9f2c05172a0f0007db4786.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-07": {
+  "category": "美区",
+  "url": "http://stream.cammonitorplus.net/1785/index.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "US-08": {
+  "category": "美区",
+  "url": "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-09": {
+  "category": "美区",
+  "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99993008/hls/master.m3u8?ads.xumo_channelId=99993008",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-11": {
+  "category": "美区",
+  "url": "https://live.field59.com/kbsi/kbsi1/playlist.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-12": {
+  "category": "美区",
+  "url": "https://tvsen6.aynaott.com/foxnews/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-13": {
+  "category": "美区",
+  "url": "https://tvsen6.aynaott.com/foxbusiness/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-14": {
+  "category": "美区",
+  "url": "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-15": {
+  "category": "美区",
+  "url": "https://tvsen7.aynascope.net/foxsports2/index.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "US-17": {
+  "category": "美区",
+  "url": "https://aka-live1050.delivery.roku.com/eaf7d889-16e0-4c14-a299-a2932df9f467/t2-origin/out/v1/live.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-22": {
+  "category": "美区",
+  "url": "http://212.5.144.156:8080/cnn/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-24": {
+  "category": "美区",
+  "url": "http://23.237.104.106:8080/USA_BLOOMBERG/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-26": {
+  "category": "美区",
+  "url": "https://tvsen6.aynaott.com/msnbc/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-27": {
+  "category": "美区",
+  "url": "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-28": {
+  "category": "美区",
+  "url": "http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-29": {
+  "category": "美区",
+  "url": "http://23.237.104.106:8080/USA_NBA/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-30": {
+  "category": "美区",
+  "url": "http://23.237.104.106:8080/USA_MTV/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-31": {
+  "category": "美区",
+  "url": "http://212.5.144.156:8080/natgeo/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-32": {
+  "category": "美区",
+  "url": "http://212.5.144.156:8080/discovery/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "US-33": {
+  "category": "美区",
+  "url": "https://cache0.wonvt.st/live/0c4r73315dt0we0fitn3j/master.m3u8",
+  "evidence": {
+   "US": "deny",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "US-34": {
+  "category": "美区",
+  "url": "https://tvsen7.aynascope.net/lifetime/index.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "US-35": {
+  "category": "美区",
+  "url": "https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "AU-01": {
+  "category": "美区",
+  "url": "https://c.mjh.nz/abc-nsw.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "AU-02": {
+  "category": "美区",
+  "url": "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "AU-03": {
+  "category": "美区",
+  "url": "https://c.mjh.nz/abc-tv-plus.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "AU-06": {
+  "category": "美区",
+  "url": "https://9now-livestreams-fhd-t.akamaized.net/u/prod/simulcast/syd/ch9/hls/r1/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "AU-07": {
+  "category": "澳洲节点",
+  "url": "https://9now-livestreams.akamaized.net/hls/live/2008311/gem-syd/master.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "AU-09": {
+  "category": "澳洲节点",
+  "url": "https://9now-livestreams.akamaized.net/hls/live/2008313/life-syd/master.m3u8",
+  "evidence": {
+   "US": "fail",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": true
+ },
+ "AU-10": {
+  "category": "美区",
+  "url": "https://dce3793146fef017.mediapackage.us-west-2.amazonaws.com/out/v1/55cdf73af7894775ba6de8f57482b66a/CMAF_HLS/index.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "AU-12": {
+  "category": "美区",
+  "url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105299/skynews/live.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "AU-14": {
+  "category": "美区",
+  "url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "AU-18": {
+  "category": "美区",
+  "url": "https://bloomberg.com/media-manifest/streams/aus.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ },
+ "AU-23": {
+  "category": "美区",
+  "url": "https://amg00353-lionsgatefilmsi-moviesphereaus-samsungau-7qzhf.amagi.tv/playlist/amg00353-lionsgatefilmsi-moviesphereaus-samsungau/playlist.m3u8",
+  "evidence": {
+   "US": "ok",
+   "HK": null,
+   "TW": null,
+   "AU": null
+  },
+  "checked": "2026-12-02",
+  "tentative": false
+ }
+}
