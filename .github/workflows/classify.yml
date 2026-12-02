@@ -1,0 +1,55 @@
+name: Classify regions
+
+on:
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: "Comma-separated channel codes (empty = pending list or all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sing-box
+        run: |
+          TAG=$(curl -fsSL https://api.github.com/repos/SagerNet/sing-box/releases/latest | python3 -c "import json,sys; print(json.load(sys.stdin)['tag_name'])")
+          echo "sing-box $TAG"
+          VER=${TAG#v}
+          curl -fsSL -o sb.tar.gz "https://github.com/SagerNet/sing-box/releases/download/${TAG}/sing-box-${VER}-linux-amd64.tar.gz"
+          tar xzf sb.tar.gz
+          sudo install -m755 "sing-box-${VER}-linux-amd64/sing-box" /usr/local/bin/sing-box
+          sing-box version
+      - name: Dump current streams
+        run: python generate.py --probe --dump-streams streams.json
+      - name: Classify
+        run: |
+          if [ -n "${{ inputs.codes }}" ]; then
+            python classify.py --streams streams.json --codes "${{ inputs.codes }}"
+          else
+            python classify.py --streams streams.json
+          fi
+      - name: Regenerate playlist with categories
+        run: python generate.py --probe
+      - name: Commit if changed
+        run: |
+          git config user.name "iptv-picks bot"
+          git config user.email "actions@users.noreply.github.com"
+          rm -f pending_classify.json streams.json singbox_classify.json
+          git add playlist.m3u status.md classify_state.json
+          git add -A pending_classify.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Classify regions $(date -u +%F)"
+            git push
+          fi
