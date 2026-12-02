@@ -2,7 +2,7 @@ name: Update playlist
 
 on:
   schedule:
-    - cron: "17 3 * * 1"
+    - cron: "0 21 * * 0"
   workflow_dispatch:
 
 permissions:
