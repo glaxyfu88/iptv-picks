@@ -44,6 +44,12 @@ NODE_SOURCES = {
     "AU": ["https://freenode.biz/api/subscribe?country=AU&format=text",
            "https://raw.githubusercontent.com/856668/free-vpn-subscriptions/main/output/country/AU/v2ray-base64-0001.txt"],
 }
+# 符先生的严选最终订阅（公开仓产出，Clash 格式）：台湾有 3 个筛过的直连
+# 节点，比公开池稳，作 TW 探测首选；该订阅没有 HK/AU 节点，那两区仍用公开源。
+CLASH_SOURCES = {
+    "TW": [("https://raw.githubusercontent.com/jack197889/NativeNods-DIY/main/output/purpose/strict_all-clash.yaml",
+            ["台湾", "Taiwan", "TW"])],
+}
 REGION_OF_COUNTRY = {"hk": "HK", "tw": "TW", "us": "US", "au": "AU"}
 CATEGORY_OF_REGION = {"US": "美区", "HK": "香港节点", "TW": "台湾节点", "AU": "澳洲节点"}
 MAX_CANDIDATES = 12          # 每区最多试这么多节点
@@ -174,6 +180,91 @@ def parse_nodes(text):
                 except Exception:
                     pass
                 break
+    return out
+
+
+def clash_to_singbox(px):
+    """Clash proxy dict → sing-box outbound（只处理常见类型/传输）。"""
+    typ = px.get("type")
+    ob = {"server": px.get("server"), "server_port": int(px.get("port", 443))}
+    if typ == "ss":
+        ob.update({"type": "shadowsocks", "method": px.get("cipher"),
+                   "password": str(px.get("password", ""))})
+        if px.get("plugin"):
+            return None  # 带插件的先跳过
+    elif typ == "vless":
+        ob.update({"type": "vless", "uuid": px.get("uuid")})
+        if px.get("flow"):
+            ob["flow"] = px["flow"]
+        if px.get("tls"):
+            tls = {"enabled": True, "server_name": px.get("servername") or px.get("server"),
+                   "insecure": bool(px.get("skip-cert-verify"))}
+            ro = px.get("reality-opts") or {}
+            if ro:
+                tls["reality"] = {"enabled": True,
+                                  "public_key": ro.get("public-key", ""),
+                                  "short_id": str(ro.get("short-id", ""))}
+            if px.get("client-fingerprint"):
+                tls["utls"] = {"enabled": True, "fingerprint": px["client-fingerprint"]}
+            ob["tls"] = tls
+    elif typ == "vmess":
+        ob.update({"type": "vmess", "uuid": px.get("uuid"),
+                   "security": px.get("cipher", "auto"),
+                   "alter_id": int(px.get("alterId", 0) or 0)})
+        if px.get("tls"):
+            ob["tls"] = {"enabled": True,
+                         "server_name": px.get("servername") or px.get("server")}
+    elif typ == "trojan":
+        ob.update({"type": "trojan", "password": str(px.get("password", "")),
+                   "tls": {"enabled": True,
+                           "server_name": px.get("sni") or px.get("servername") or px.get("server"),
+                           "insecure": bool(px.get("skip-cert-verify"))}})
+    elif typ == "hysteria2":
+        ob.update({"type": "hysteria2", "password": str(px.get("password", "")),
+                   "tls": {"enabled": True,
+                           "server_name": px.get("sni") or px.get("servername") or px.get("server"),
+                           "insecure": bool(px.get("skip-cert-verify"))}})
+        if px.get("obfs"):
+            ob["obfs"] = {"type": px["obfs"], "password": str(px.get("obfs-password", ""))}
+    else:
+        return None
+    net = px.get("network", "tcp")
+    if net == "ws":
+        wo = px.get("ws-opts") or {}
+        headers = {}
+        if (wo.get("headers") or {}).get("Host"):
+            headers["Host"] = wo["headers"]["Host"]
+        ob["transport"] = {"type": "ws", "path": wo.get("path", "/"), "headers": headers}
+    elif net == "grpc":
+        go = px.get("grpc-opts") or {}
+        ob["transport"] = {"type": "grpc", "service_name": go.get("grpc-service-name", "")}
+    elif net not in ("tcp", None):
+        return None
+    return ob
+
+
+def parse_clash_nodes(text, keywords):
+    try:
+        import yaml
+    except ImportError:
+        print("pyyaml missing, clash source skipped")
+        return []
+    try:
+        doc = yaml.safe_load(text)
+    except Exception as e:
+        print(f"clash yaml parse failed: {e}")
+        return []
+    out = []
+    for px in (doc or {}).get("proxies", []) or []:
+        name = str(px.get("name", ""))
+        if keywords and not any(k in name for k in keywords):
+            continue
+        try:
+            ob = clash_to_singbox(px)
+            if ob and ob.get("server"):
+                out.append(ob)
+        except Exception:
+            pass
     return out
 
 
@@ -324,6 +415,13 @@ def main():
     need_regions = [r for r in ("HK", "TW", "AU")]
     for region in need_regions:
         nodes = []
+        for url, kws in CLASH_SOURCES.get(region, []):
+            try:
+                got = parse_clash_nodes(fetch_text(url), kws)
+                print(f"{region}: clash source {url.split('/')[-1]} -> {len(got)} nodes")
+                nodes += got
+            except Exception as e:
+                print(f"clash source failed {region}: {e}")
         for src in NODE_SOURCES[region]:
             try:
                 nodes += parse_nodes(fetch_text(src))
@@ -357,16 +455,22 @@ def main():
         print(f"sing-box start failed: {e}")
 
     # 每区选出验证过出口国家的节点（最多 2 个）
+    debug = [f"# 分类调试报告", "", f"- 时间：{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+             f"- sing-box 存活：{sb_proc is not None}"]
+    for region in need_regions:
+        debug.append(f"- {region}：候选 {len(region_nodes.get(region, []))} 个，端口 {ports.get(region, [])}")
     vantage = {"US": [None]}
     for region in need_regions:
         good = []
         for p in ports.get(region, []):
-            loc = curl_trace_loc(p)
+            loc = curl_trace_loc(p, timeout=15)
+            debug.append(f"  - {region} 端口 {p}：loc={loc}")
             if loc == region:
                 good.append(p)
             if len(good) >= 2:
                 break
         vantage[region] = good
+        debug.append(f"- {region}：验证通过 {len(good)} 个")
         print(f"{region}: verified vantages={len(good)}")
 
     def probe(url, region):
@@ -406,6 +510,12 @@ def main():
 
     if sb_proc:
         sb_proc.terminate()
+    try:
+        sb_tail = (workdir / "singbox.log").read_text(errors="replace")[-2000:]
+        debug += ["", "## sing-box 日志尾部", "", "```", sb_tail, "```"]
+    except Exception:
+        pass
+    (root / "classify_debug.md").write_text("\n".join(debug) + "\n", encoding="utf-8")
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     pend = workdir / "pending_classify.json"
     if pend.exists() and not args.codes:
